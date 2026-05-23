@@ -1,0 +1,5 @@
+data "azurerm_mssql_server" "data-mssqlserver" {
+  for_each            = var.mssql-firewall-acme-infra
+  name                = each.value.mssqlserver_name
+  resource_group_name = each.value.resource_group_name
+}
